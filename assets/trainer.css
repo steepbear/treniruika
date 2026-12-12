@@ -53,3 +53,6 @@ button.active,.selected,.option.selected{background:#dff5f1!important;border-col
 .tk-work-title{font-size:25px;line-height:1.35;margin:4px 0 24px;font-weight:750}
 .tk-work-card .tk-control:focus-visible,.tk-work-card .tk-number:focus-visible{outline:3px solid #e77a29;outline-offset:3px}
 @media(max-width:600px){.tk-work-card{padding:18px}.tk-work-card button.tk-number{width:34px;min-width:34px;height:38px;font-size:15px}.tk-work-numbers{gap:5px}.tk-work-card button.tk-control{font-size:14px;padding:9px 10px}.tk-work-title{font-size:21px}}
+
+/* Consistent subject headers */
+main>header.tk-world-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:none;color:#163d40;padding:0;border-radius:0;margin:0 0 18px}main>header.tk-world-header h1{font-size:27px;margin:0}main.tk-menu-page>header.tk-world-header{display:none}.tk-work-card .tk-work-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}.tk-work-actions button{max-width:100%;white-space:normal}
