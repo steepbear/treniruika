@@ -32,3 +32,24 @@ button.active,.selected,.option.selected{background:#dff5f1!important;border-col
 .tk-menu .tk-menu-card .tk-menu-start:hover{background:#086a6e}
 .tk-menu .tk-menu-help{margin-top:18px;padding:12px 14px;background:#eff7f6;border:1px solid #d5e8e5;border-radius:12px;font-size:14px;color:#526b6b}
 @media(max-width:600px){.tk-menu-page{margin:12px auto 30px;padding:0 12px}.tk-menu{padding:16px}.tk-menu .tk-menu-intro{padding:20px 0 10px}.tk-menu .tk-menu-grid{grid-template-columns:1fr}.tk-menu .tk-menu-card{padding:18px}}
+
+/* Common exercise navigation — Russian language reference. */
+.tk-work-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tk-work-meta{color:#526b6b;font-size:15px;font-weight:400}
+.tk-work-card{background:#fff;border:1px solid #d5e8e5;border-radius:20px;padding:clamp(18px,4vw,36px);margin:18px 0;box-shadow:0 5px 20px #26375309}
+.tk-work-card .tk-work-progress{height:7px;background:#dfe5ed;border-radius:8px;overflow:hidden;margin:16px 0}
+.tk-work-progress>i,.tk-work-progress>span,.tk-work-progress>div{display:block;height:100%;background:#087e83}
+.tk-work-numbers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk-work-card button.tk-number{font:500 17px/1.5 system-ui,sans-serif;width:40px;height:42px;min-width:40px;padding:0;border:1px solid #cfd9e5;border-radius:11px;background:#fff;color:#163d40}
+.tk-work-card button.tk-number.done,.tk-work-card button.tk-number.answered{background:#e7edf5;border-color:#cfd9e5}
+.tk-work-card button.tk-number.active,.tk-work-card button.tk-number.current{background:#dff5f1!important;border-color:#087e83!important;color:#163d40!important;outline:0}
+.tk-work-finish{display:flex;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid #e2ecea}
+.tk-work-card button.tk-control{font:500 17px/1.4 system-ui,sans-serif;border:1px solid #cfd9e5;border-radius:12px;padding:11px 16px;background:white;color:#163d40;min-height:46px;cursor:pointer}
+.tk-work-card button.tk-control.tk-next{background:#087e83;color:#fff;border-color:#087e83;font-weight:700}
+.tk-work-card button.tk-control.tk-finish{background:#fff;color:#163d40;border-color:#cfd9e5}
+.tk-work-card button.tk-control:disabled{opacity:.4;cursor:default}
+.tk-work-actions{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;margin-top:30px}
+.tk-work-actions>button:first-child{justify-self:start}.tk-work-actions>button:nth-child(2){justify-self:center}.tk-work-actions>button:last-child{justify-self:end}
+.tk-work-title{font-size:25px;line-height:1.35;margin:4px 0 24px;font-weight:750}
+.tk-work-card .tk-control:focus-visible,.tk-work-card .tk-number:focus-visible{outline:3px solid #e77a29;outline-offset:3px}
+@media(max-width:600px){.tk-work-card{padding:18px}.tk-work-card button.tk-number{width:34px;min-width:34px;height:38px;font-size:15px}.tk-work-numbers{gap:5px}.tk-work-card button.tk-control{font-size:14px;padding:9px 10px}.tk-work-title{font-size:21px}}
