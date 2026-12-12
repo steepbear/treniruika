@@ -14,3 +14,21 @@ button.active,.selected,.option.selected{background:#dff5f1!important;border-col
 
 /* Unified result layout */
 .tk-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);align-items:center;gap:12px;padding:clamp(14px,3vw,28px);background:#dff5f1;border-radius:20px;margin:12px 0 20px;text-align:left;color:#163d40}.tk-result-percent{font-size:clamp(48px,9vw,88px);font-weight:900;line-height:1.05;color:#087e83;letter-spacing:-.04em}.tk-result-stat{font-size:clamp(14px,2.4vw,20px);line-height:1.5;margin-top:8px;font-weight:650}.tk-result img{display:block;width:100%;max-width:180px;height:auto;justify-self:end;object-fit:contain}.tk-result-copy{min-width:0}.tk-result-copy p{margin:8px 0 0}.tk-result-note{font-size:14px;color:#526b6b}
+
+/* Variant selection: same layout for all subjects, based on mathematics. */
+.tk-menu-page>header:not(.top){display:none}
+.tk-menu-page{max-width:1070px;margin:27px auto 55px;padding:0 22px}
+.tk-menu{background:white;border:1px solid #d5e8e5;border-radius:22px;padding:30px;box-shadow:0 12px 32px rgba(27,53,98,.07);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#163d40}
+.tk-menu .tk-menu-intro{text-align:center;padding:35px 20px 20px}
+.tk-menu .tk-menu-intro h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:14px 0}
+.tk-menu .tk-menu-intro p{color:#526b6b;max-width:680px;margin:0 auto}
+.tk-menu .tk-menu-pill{display:block;background:#dff5f1;color:#087e83;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:800}
+.tk-menu .tk-menu-intro .tk-menu-pill{display:inline-block}
+.tk-menu .tk-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:27px}
+.tk-menu .tk-menu-card{padding:24px;border:1px solid #d5e8e5;border-radius:19px;background:white;display:flex;flex-direction:column;gap:10px}
+.tk-menu .tk-menu-card h2{font-size:23px;line-height:1.35;margin:0}
+.tk-menu .tk-menu-card p{font-size:14px;color:#526b6b;margin:0 0 auto}
+.tk-menu .tk-menu-card .tk-menu-start{margin-top:8px;background:#087e83;color:white;border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:800;width:100%;cursor:pointer}
+.tk-menu .tk-menu-card .tk-menu-start:hover{background:#086a6e}
+.tk-menu .tk-menu-help{margin-top:18px;padding:12px 14px;background:#eff7f6;border:1px solid #d5e8e5;border-radius:12px;font-size:14px;color:#526b6b}
+@media(max-width:600px){.tk-menu-page{margin:12px auto 30px;padding:0 12px}.tk-menu{padding:16px}.tk-menu .tk-menu-intro{padding:20px 0 10px}.tk-menu .tk-menu-grid{grid-template-columns:1fr}.tk-menu .tk-menu-card{padding:18px}}
