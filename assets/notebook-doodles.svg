@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840">
+<g opacity=".5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#76bfc1" transform="translate(90 90) rotate(-8)"><path d="M-28 3L-30 -26 -9 -14Q4 -18 17 -13L32 -28 29 6Q25 29 0 30Q-26 27 -28 3Z"/><path d="M-17 1q5 -7 10 0M8 0q5 -7 10 0M-3 10l5 3 5 -4M2 13q-7 8 -13 2M2 13q7 8 13 2M-21 9l-20 -5M-20 15l-20 6M23 8l20 -6M22 15l20 5"/></g>
+<g stroke="#e5a96b" transform="translate(802 116)"><circle r="27"/><path d="M-9 -4h.5M9 -4h.5M-11 8q11 13 22 0M0 -42v-13M0 42v13M-42 0h-13M42 0h13M-30 -30l-10 -10M30 30l10 10M30 -30l10 -10M-30 30l-10 10"/></g>
+<g stroke="#76bfc1" transform="translate(746 382) rotate(4)"><path d="M-44 0L0 -41 45 0M-34 -2v55h67V-2M-9 53V22h19v31M-24 10h12v14h-12zM15 10h12v14H15zM23 -22v-18h10v28M34 -49q14 -9 5 -18q-8 -9 6 -15"/></g>
+<g stroke="#e5a96b" transform="translate(133 490) rotate(-9)"><path d="M0 -15C-24 -42 -42 -4 -17 4C-44 17 -12 44 0 17C14 43 43 17 17 4C42 -6 22 -42 0 -15Z"/><circle r="9"/><path stroke="#76bfc1" d="M0 19q8 38 -4 67M-3 74q-32 -8 -34 -31q25 0 34 31M0 66q30 -35 40 -23q-5 22 -40 23"/></g>
+<g stroke="#76bfc1" transform="translate(465 690)"><path d="M0 38Q3 5 -3 -6M-3 -6Q-47 -6 -43 -31Q-11 -39 -3 -6Q4 -41 35 -37Q44 -13 -3 -6M-29 40q31 -16 60 0"/></g>
+<g stroke="#e5a96b" transform="translate(484 106) rotate(12)"><path d="M0 -29l9 19 22 3 -16 15 4 22 -19 -11 -20 11 4 -22 -16 -15 22 -3z"/></g>
+<g stroke="#e5a96b" transform="translate(825 700) rotate(-12)"><path d="M0 25Q-43 -4 -25 -23Q-12 -35 0 -17Q13 -34 26 -22Q43 -3 0 25Z"/></g>
+<g stroke="#76bfc1" transform="translate(350 350) rotate(-6)"><path d="M-30 20v-50h60v50q-15 -10 -30 0q-15 -10 -30 0zM0 -30v50M-22 -18h14M-22 -7h14M8 -18h14M8 -7h14"/></g>
+<path stroke="#e5a96b" d="M44 740q12 -10 24 0t24 0t24 0M546 462q12 -10 24 0t24 0t24 0"/><path stroke="#76bfc1" d="M24 315q12 -10 24 0t24 0t24 0M864 536q12 -10 24 0t24 0"/>
+</g>
+<g opacity=".5" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#76bfc1">
+<text x="210" y="65" transform="rotate(-7 210 65)">2 + 3 = 5</text><text x="575" y="225" transform="rotate(5 575 225)">Контрольная работа</text><text x="35" y="225" transform="rotate(-8 35 225)">мама</text><text x="440" y="530" transform="rotate(-6 440 530)">кот</text><text x="660" y="610" transform="rotate(6 660 610)">12 − 4 = 8</text><text x="90" y="790" transform="rotate(-5 90 790)">мир</text></g>
+<g opacity=".5" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#e5a96b"><text x="180" y="185" transform="rotate(5 180 185)">Классная работа</text><text x="470" y="310" transform="rotate(-8 470 310)">5 + 4 = 9</text><text x="220" y="605" transform="rotate(-7 220 605)">Домашняя работа</text><text x="710" y="805" transform="rotate(5 710 805)">А Б В</text><text x="52" y="385" transform="rotate(6 52 385)">7 − 2 = 5</text></g>
+</svg>
