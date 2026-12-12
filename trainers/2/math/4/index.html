@@ -19,7 +19,7 @@ button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,inpu
 <header class="top"><div class="top-in"><div class="brand"><div class="brandicon">✏️</div><div>Математика <span class="small" style="display:block;font-weight:500">Модульная работа №4 · 2 класс</span></div></div><button id="menuButton" class="btn btn-soft" type="button">Все варианты</button></div></header>
 <main class="wrap" id="app"></main>
 <script>
-function tkResult(score,total){const perfect=score===total;const pct=perfect?100:Math.min(99,Math.round(score/total*100));return `<div class="tk-result"><div class="tk-result-copy"><div class="tk-result-percent">${pct}%</div><div class="tk-result-stat">Всего заданий: ${total}<br>Правильных ответов: ${score}</div></div><img src="../../../../assets/mascots/${perfect?"10-cap-hurray":"11-cap-think"}.svg" alt="${perfect?"Медвежонок радуется":"Медвежонок задумался"}"></div>`;}
+function tkResult(score,total){const perfect=score===total;const pct=perfect?100:Math.min(99,Math.round(score/total*100));return `<div class="tk-result"><div class="tk-result-copy"><div class="tk-result-percent">${pct}%</div><div class="tk-result-stat">Всего заданий: ${total}<br>Правильных ответов: ${score}</div></div><img src="../../../../assets/mascots/${perfect?"10-cap-hurray":"11-cap-think"}.png" alt="${perfect?"Медвежонок радуется":"Медвежонок задумался"}"></div>`;}
 
 'use strict';
 const $=s=>document.querySelector(s);
