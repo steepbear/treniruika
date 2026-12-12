@@ -1,0 +1,13 @@
+/* Shared visual identity; exercise-specific layout and grading remain untouched. */
+:root{--bg:#f6faf9;--paper:#fff;--ink:#163d40;--muted:#526b6b;--blue:#087e83;--blue2:#dff5f1;--border:#d5e8e5;--yellow:#f6a64b}
+body{background:#f6faf9;color:#163d40}
+.tk-nav{max-width:1070px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 16px/1.5 system-ui,sans-serif}
+.tk-nav a{color:#087e83;text-decoration:none}.tk-nav .tk-brand{font-size:21px;font-weight:900}.tk-brand span{color:#d96319}
+.tk-nav a:focus-visible,button:focus-visible{outline:3px solid #e77a29;outline-offset:3px}
+button.primary,.btn:not(.btn-secondary):not(.btn-soft):not(.btn-danger){background:#087e83;color:#fff;border-color:#087e83}
+button.primary:hover,.btn:not(.btn-secondary):not(.btn-soft):not(.btn-danger):hover{background:#086a6e}
+button.active,.selected,.option.selected{background:#dff5f1!important;border-color:#087e83!important;color:#163d40!important}
+.progress i,.progress>div,.bar span{background:#087e83}
+.nav .done{background:#dff5f1}.nav .current{outline-color:#087e83}
+.card,.panel{border-color:#d5e8e5}
+@media(max-width:600px){.tk-nav{padding:10px 12px;font-size:14px}.tk-nav .tk-brand{font-size:19px}}
