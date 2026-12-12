@@ -10,7 +10,7 @@
 <g stroke="#76bfc1" transform="translate(350 350) rotate(-6)"><path d="M-30 20v-50h60v50q-15 -10 -30 0q-15 -10 -30 0zM0 -30v50M-22 -18h14M-22 -7h14M8 -18h14M8 -7h14"/></g>
 <path stroke="#e5a96b" d="M44 740q12 -10 24 0t24 0t24 0M546 462q12 -10 24 0t24 0t24 0"/><path stroke="#76bfc1" d="M24 315q12 -10 24 0t24 0t24 0M864 536q12 -10 24 0t24 0"/>
 </g>
-<g opacity=".5" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#76bfc1">
+<g opacity=".4" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#76bfc1">
 <text x="210" y="65" transform="rotate(-7 210 65)">2 + 3 = 5</text><text x="575" y="225" transform="rotate(5 575 225)">Контрольная работа</text><text x="35" y="225" transform="rotate(-8 35 225)">мама</text><text x="440" y="530" transform="rotate(-6 440 530)">кот</text><text x="660" y="610" transform="rotate(6 660 610)">12 − 4 = 8</text><text x="90" y="790" transform="rotate(-5 90 790)">мир</text></g>
-<g opacity=".5" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#e5a96b"><text x="180" y="185" transform="rotate(5 180 185)">Классная работа</text><text x="470" y="310" transform="rotate(-8 470 310)">5 + 4 = 9</text><text x="220" y="605" transform="rotate(-7 220 605)">Домашняя работа</text><text x="710" y="805" transform="rotate(5 710 805)">А Б В</text><text x="52" y="385" transform="rotate(6 52 385)">7 − 2 = 5</text></g>
+<g opacity=".4" font-family="Segoe Print, Comic Sans MS, cursive" font-style="italic" font-size="25" fill="#e5a96b"><text x="180" y="185" transform="rotate(5 180 185)">Классная работа</text><text x="470" y="310" transform="rotate(-8 470 310)">5 + 4 = 9</text><text x="220" y="605" transform="rotate(-7 220 605)">Домашняя работа</text><text x="710" y="805" transform="rotate(5 710 805)">А Б В</text><text x="52" y="385" transform="rotate(6 52 385)">7 − 2 = 5</text></g>
 </svg>
