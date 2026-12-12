@@ -11,3 +11,6 @@ button.active,.selected,.option.selected{background:#dff5f1!important;border-col
 .nav .done{background:#dff5f1}.nav .current{outline-color:#087e83}
 .card,.panel{border-color:#d5e8e5}
 @media(max-width:600px){.tk-nav{padding:10px 12px;font-size:14px}.tk-nav .tk-brand{font-size:19px}}
+
+/* Unified result layout */
+.tk-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);align-items:center;gap:12px;padding:clamp(14px,3vw,28px);background:#dff5f1;border-radius:20px;margin:12px 0 20px;text-align:left;color:#163d40}.tk-result-percent{font-size:clamp(48px,9vw,88px);font-weight:900;line-height:1.05;color:#087e83;letter-spacing:-.04em}.tk-result-stat{font-size:clamp(14px,2.4vw,20px);line-height:1.5;margin-top:8px;font-weight:650}.tk-result img{display:block;width:100%;max-width:180px;height:auto;justify-self:end;object-fit:contain}.tk-result-copy{min-width:0}.tk-result-copy p{margin:8px 0 0}.tk-result-note{font-size:14px;color:#526b6b}
