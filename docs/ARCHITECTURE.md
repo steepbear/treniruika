@@ -9,7 +9,7 @@
 - assets/style.css — стиль каталога.
 - assets/trainer.css — общая тема; импортирует notebook.css.
 - assets/mascots/ — маскот.
-- trainers/2/russian/4/index.html — русский, 4 варианта.
+- trainers/2/russian/4/index.html — русский, 5 вариантов (1–4 из дневника, 5 сборный).
 - trainers/2/math/4/index.html — математика, 4 варианта.
 - trainers/2/world/4/index.html — окружающий мир, 3 варианта.
 
