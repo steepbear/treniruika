@@ -10,7 +10,7 @@ function draw(el){const old=Array.from(el.children).find(x=>x.classList.contains
 function mark(el,check){if(!el)return;el._tkNewCheck=check;el.setAttribute('data-tk-new','');draw(el)}
 function refresh(){document.querySelectorAll('[data-tk-new]').forEach(el=>{if(el._tkNewCheck)draw(el)})}
 const path=location.pathname.match(/(?:^|\/)(trainers\/[^/]+\/[^/]+\/[^/]+\/)(?:index\.html|variant-\d+\.html)?$/), module=path?path[1]+'index.html':null;
-function variantBadge(el,n){if(module)mark(el,()=>has(module,n))}
+function variantBadge(el,n){if(module&&el)mark(el.closest('.tk-menu-card,.variant-card')||el,()=>has(module,n))}
 function open(n){if(module)seen(module,n)}
 window.TrainerUpdates=Object.freeze({has,mark,variantBadge,open});
 const direct=location.pathname.match(/\/variant-(\d+)\.html$/);if(direct)open(Number(direct[1]));
