@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e83"><title>Тренируй-ка — школьные тренажёры</title>
+
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://raw.githubusercontent.com; connect-src 'none'; form-action 'none'; base-uri 'none'"><style>/* Shared notebook background: crisp CSS grid + independent vector doodles. */
+:root{--notebook-paper:#fafbf7;--notebook-grid:rgba(8,126,131,.13);--notebook-cell:24px}
+html body{min-height:100vh;background-color:var(--notebook-paper);background-image:linear-gradient(var(--notebook-grid) 1px,transparent 1px),linear-gradient(90deg,var(--notebook-grid) 1px,transparent 1px),url("https://raw.githubusercontent.com/steepbear/treniruika/bb27121003ac9a2e4d29dfe4b86d43a9ec519eac/assets/notebook-doodles.svg");background-size:var(--notebook-cell) var(--notebook-cell),var(--notebook-cell) var(--notebook-cell),960px 840px;background-repeat:repeat;background-position:0 0,0 0,center top;background-attachment:scroll;}
+@media(max-width:600px){html body{background-size:24px 24px,24px 24px,720px 630px}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6faf9;color:#163d40;font:17px/1.5 system-ui,sans-serif}a{color:inherit}header,main,footer{max-width:1120px;margin:auto;padding:20px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px}header a{text-decoration:none;font-weight:650}.brand{font-size:clamp(32px,4.5vw,60px);line-height:1.12;font-weight:900;color:#087e83}.brand span{color:#d96319}.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:24px;padding:clamp(24px,5vw,64px);background:#dff5f1;border-radius:32px}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:12px 0}.hero em{font-style:normal;color:#a8460b}.eyebrow{font-weight:750;color:#087e83}.hero-art{text-align:center;font-size:clamp(80px,15vw,160px)}.hero-art img{width:100%;max-width:320px}.primary{display:inline-block;background:#087e83;color:white;padding:14px 22px;border-radius:15px;text-decoration:none;font-weight:750}.filters,.subjects{display:flex;gap:12px;flex-wrap:wrap}button{font:inherit;cursor:pointer;color:inherit;background:white;border:2px solid #d5e8e5;border-radius:16px;padding:12px 18px;font-weight:650}button[aria-pressed=true]{background:#087e83;color:white;border-color:#087e83}button:focus-visible,a:focus-visible{outline:3px solid #e77a29;outline-offset:3px}.subjects button{flex:1;min-width:145px;text-align:left;padding:22px}.subjects span{display:block;font-size:32px}.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.module{background:white;border:1px solid #d5e8e5;border-radius:20px;padding:20px}.module h3{margin:0 0 8px}.muted{color:#526b6b;font-size:15px}.module a{display:inline-block;margin-top:8px;color:#087e83;font-weight:750}footer{color:#526b6b;font-size:14px;margin-top:40px}#catalog{scroll-margin-top:16px}h2{margin-top:32px}@media(max-width:600px){header,main,footer{padding:16px}.hero{grid-template-columns:1fr;padding:24px}.hero-art{display:none}.subjects button{min-width:130px}}
+.trainer-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.trainer-buttons button{min-width:0;width:100%;padding:17.6px;font-size:13.6px;line-height:1.5;min-height:96px;overflow-wrap:anywhere}.trainer-buttons button>span{font-size:25.6px}.trainer-buttons small{display:block;font-size:12px;font-weight:400;margin-top:5px;color:#526b6b}.trainer-buttons button:not(:disabled):hover{background:#dff5f1;border-color:#087e83}.trainer-buttons button:disabled{opacity:.55;cursor:default}@media(max-width:700px){.trainer-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+header .brand{display:inline-flex;align-items:center;gap:12px;font-weight:900}header .brand img{width:61px;height:64px;object-fit:contain;flex:none}header .brand .brand-name{color:#087e83}header .brand .brand-name span{color:#d96319}@media(max-width:600px){header .brand img{width:46px;height:48px}header .brand{gap:8px;font-size:clamp(27px,7vw,44px)}}
+
+body{display:flex;flex-direction:column}body>header,body>main{width:100%}.support-area{margin-top:auto;align-self:stretch;padding:24px clamp(16px,3vw,40px);display:flex;justify-content:flex-start}.support-tile{display:flex;align-items:center;gap:13px;width:min(100%,304.2px);padding:11.7px 15.6px;background:#fff;border:1px solid #d5e8e5;border-radius:18.2px;box-shadow:0 4px 16px #163d4009;text-align:left}.support-tile img{width:54.6px;height:57.2px;object-fit:contain;flex:none}.support-tile-label{font-size:18.2px;color:#087e83;font-weight:750}.support-tile:hover{background:#dff5f1;border-color:#087e83}.support-dialog{width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #d5e8e5;border-radius:20px;padding:28px 24px 20px;background:white;color:#163d40;box-shadow:0 18px 70px #163d4033}.support-dialog::backdrop{background:rgba(22,61,64,.48)}.support-close{position:absolute;right:10px;top:10px;width:36px;height:36px;padding:0;font-size:24px;line-height:1;border:0;background:#f2f7f6}.support-heading{display:flex;gap:12px;align-items:center;padding-right:18px}.support-heading img{object-fit:contain;flex:none}.support-heading h2{font-size:19px;line-height:1.3;margin:0 0 8px}.support-heading p{font-size:14px;color:#526b6b;line-height:1.45;margin:0}.support-dialog-qr{display:block;width:min(270px,100%);height:auto;aspect-ratio:1;margin:20px auto;background:white;image-rendering:pixelated}.support-pay{display:block;background:#087e83;color:white;font-size:15px;font-weight:750;padding:13px 16px;border-radius:12px;text-align:center;text-decoration:none}.support-pay:hover{background:#086a6e}.support-thanks{text-align:center;font-size:13px;color:#526b6b;margin:12px 0 0}@media(max-width:600px){.support-area{margin-top:24px;padding:16px}.support-dialog{padding:24px 18px 18px}}
+
+#subjects[hidden]{display:none}.catalog-empty{background:#fff;border:1px solid #d5e8e5;border-radius:16px;padding:32px 20px;text-align:center;color:#526b6b;font-weight:600;margin-top:30px}
+
+/* Compact corner marker, independent of subject-card icon styles. */
+[data-tk-new]{position:relative}
+[data-tk-new]>.tk-new-badge{position:absolute;top:7px;right:8px;z-index:2;display:inline-flex!important;align-items:center;justify-content:center;margin:0;padding:2px 5px;border-radius:6px;background:#bd5109;color:#fff!important;font:800 11px/1.2 system-ui,sans-serif!important;letter-spacing:.03em;white-space:nowrap;flex:none;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;pointer-events:none;box-sizing:border-box}
+#grades button:has(>.tk-new-badge){padding-right:48px}
+
+/* Portal shell — catalogue prototype; trainer pages are unchanged. */
+:root{--portal-gutter:25px;--portal-line:#d5e8e5;--portal-teal:#087e83;--portal-orange:#d96319}
+body.portal-page{min-height:100vh}
+.portal-page>header{max-width:none;padding:12px var(--portal-gutter);margin:0;background:#fff;border-bottom:1px solid var(--portal-line);min-height:78px}
+.portal-page header .brand{font-size:clamp(28px,3vw,40px);gap:10px}
+.portal-page header .brand img{width:53px;height:56px}
+.portal-header-note{color:#526b6b;font-size:14px;text-align:right}
+.portal-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:var(--portal-gutter);padding:var(--portal-gutter);flex:1;align-items:stretch;width:100%}
+.portal-sidebar,.portal-workspace{background:rgba(255,255,255,.96);border:1px solid var(--portal-line);border-radius:18px;min-width:0}
+.portal-sidebar{display:flex;flex-direction:column;padding:18px 14px;gap:12px}
+.portal-sidebar h2{margin:0 0 8px;font-size:13px;font-weight:750;color:#526b6b}
+.portal-sidebar .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.portal-sidebar .filters button{font-size:13px;min-width:0;padding:10px 3px;border-radius:10px}
+.portal-sidebar .filters button:has(>.tk-new-badge){padding:20px 3px 4px}
+.portal-sidebar .subjects{display:flex;flex-direction:column;gap:7px}
+.portal-sidebar .subjects button{display:flex;align-items:center;gap:10px;flex:none;width:100%;min-width:0;text-align:left;padding:13px 10px;border:1px solid transparent;border-radius:11px;font-size:16px;background:transparent}
+.portal-sidebar .subjects button>span:not(.tk-new-badge){display:inline-block;font-size:22px;flex:none}
+.portal-sidebar .subjects button[aria-pressed=true]{background:#e0f3ef;border-color:#b9ded8;color:#086a6e;box-shadow:inset 4px 0 0 var(--portal-teal)}
+.portal-sidebar .subjects button:not([aria-pressed=true]):hover{background:#f1f8f6}
+.portal-sidebar .subjects button:has(>.tk-new-badge){padding-right:42px}
+.portal-sidebar .support-area{margin-top:auto;padding:20px 0 0;width:100%}
+.portal-sidebar .support-tile{width:100%;padding:10px;gap:8px;box-shadow:none;border-radius:12px}
+.portal-sidebar .support-tile img{width:40px;height:42px}
+.portal-sidebar .support-tile-label{font-size:14px}
+.portal-page .portal-workspace{width:100%;max-width:none;margin:0;padding:24px;min-height:440px}
+.portal-context{color:#526b6b;font-size:14px;margin:0 0 5px}
+.portal-workspace h1{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 10px;color:#163d40}
+.portal-workspace #modules>h2{font-size:18px;margin:24px 0 12px;border-top:1px solid var(--portal-line);padding-top:18px}
+.portal-workspace .trainer-buttons{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.portal-workspace .trainer-buttons button{font-size:17px;min-height:125px;padding:20px;border-radius:14px}
+.portal-workspace .trainer-buttons button>span{font-size:28px}
+.portal-workspace .trainer-buttons small{font-size:14px}
+.portal-workspace .catalog-empty{margin-top:22px}
+@media(max-width:760px){.portal-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.portal-page>header{padding:10px 14px}.portal-header-note{display:none}.portal-sidebar{padding:12px;gap:10px}.portal-sidebar .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px}.portal-sidebar .subjects button{font-size:14px;padding:10px 7px}.portal-sidebar .support-area{padding:2px 0 0;margin-top:0}.portal-sidebar .support-tile{width:auto}.portal-page .portal-workspace{padding:18px;min-height:300px}}
+
+.preview-label{display:block;color:#a8460b;font-size:12px;font-weight:700}.preview-qr{display:grid;place-items:center;min-height:150px;margin:20px auto;background:#f2f7f6;border:1px dashed #b9ded8;border-radius:12px;text-align:center;padding:16px}.preview-work-dialog{max-width:420px}.preview-work-dialog h2{margin-top:0}.preview-work-dialog .preview-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.preview-work-dialog .preview-variants span{display:block;border:1px solid #d5e8e5;padding:12px;border-radius:10px;text-align:center}.preview-close-work{width:100%;background:#087e83;color:white}.portal-page header .brand img{object-fit:contain}</style></head>
+<body class="portal-page">
+
+
+<header><a class="brand" href="#catalog"><img src="https://raw.githubusercontent.com/steepbear/treniruika/bb27121003ac9a2e4d29dfe4b86d43a9ec519eac/assets/mascots/09-cap-logo.svg" width="61" height="64" alt=""><span class="brand-name">Тренируй<span>-ка!</span></span></a><span class="portal-header-note">Школьные тренажёры<span class="preview-label">Предпросмотр · не рабочий сайт</span></span></header><div class="portal-layout"><aside class="portal-sidebar" aria-label="Навигация по тренажёрам"><nav aria-label="Класс и предмет"><h2>Выбери класс</h2><div id="grades" class="filters" aria-label="Класс"></div><h2 id="subjectsHeading" style="margin-top:22px">Выбери предмет</h2><div id="subjects" class="subjects"></div></nav><aside class="support-area" aria-label="Поддержка проекта"><button type="button" class="support-tile" id="supportOpen" aria-haspopup="dialog" aria-controls="supportDialog"><img src="https://raw.githubusercontent.com/steepbear/treniruika/bb27121003ac9a2e4d29dfe4b86d43a9ec519eac/assets/mascots/09-cap-logo.svg" width="42" height="44" alt=""><span class="support-tile-label">♡ Поддержать проект</span></button></aside></aside><main class="portal-workspace"><section id="catalog"><p class="portal-context" id="workspaceGrade"></p><h1 id="workspaceTitle">Тренажёры</h1><section id="modules" aria-live="polite"></section></section></main></div><dialog class="support-dialog" id="supportDialog" aria-labelledby="supportTitle"><button type="button" class="support-close" id="supportClose" aria-label="Закрыть">×</button><div class="support-heading"><img src="https://raw.githubusercontent.com/steepbear/treniruika/bb27121003ac9a2e4d29dfe4b86d43a9ec519eac/assets/mascots/09-cap-logo.svg" width="64" height="66" alt=""><div><h2 id="supportTitle">Поддержать «Тренируй-ку»</h2><p>Тренажёры бесплатны для всех. Если проект оказался полезным, вы можете поддержать его развитие.</p></div></div><div class="preview-qr">QR-код оплаты скрыт в тестовой версии</div><button class="support-pay" type="button" disabled style="width:100%;opacity:.65">Оплата отключена</button><p class="support-thanks">Спасибо за поддержку!</p></dialog><dialog class="support-dialog preview-work-dialog" id="previewWork" aria-labelledby="previewWorkTitle"><h2 id="previewWorkTitle"></h2><p>Предпросмотр каталога. Страницы вариантов и задания пока остаются в старом интерфейсе.</p><div id="previewVariants" class="preview-variants"></div><button class="preview-close-work" id="previewCloseWork">К каталогу</button></dialog><script>// Add a verified trainer by setting its url to a relative HTML path.
+window.TRAINER_CATALOG={grades:[2,3,4],subjects:[{id:"russian",name:"Русский язык",icon:"✏️"},{id:"math",name:"Математика",icon:"🔢"},{id:"world",name:"Окружающий мир",icon:"🌱"}],modules:[{grade:2,subject:"russian",title:"Модульная работа №4",variants:5,url:"trainers/2/russian/4/index.html"},{grade:2,subject:"math",title:"Модульная работа №4",variants:4,url:"trainers/2/math/4/index.html"},{grade:2,subject:"world",title:"Модульная работа №4",variants:3,url:"trainers/2/world/4/index.html"}]};
+;
+// Only future publications. One-based variant, unique version, ISO timestamp with timezone.
+// {module:"trainers/2/russian/4/index.html",variant:1,version:"release-id",publishedAt:"2026-12-14T13:00:00+03:00"}
+window.TRAINER_UPDATES=[
+  {
+    "module": "trainers/2/russian/4/index.html",
+    "variant": 4,
+    "version": "russian4-20261214-144632-v4",
+    "publishedAt": "2026-12-14T14:46:32+03:00"
+  },
+  {
+    "module": "trainers/2/russian/4/index.html",
+    "variant": 5,
+    "version": "russian4-20261214-144632-v5",
+    "publishedAt": "2026-12-14T14:46:32+03:00"
+  }
+];
+
+;
+(()=>{
+'use strict';
+const updates=window.TRAINER_UPDATES||[], memory=new Set(), day=86400000;
+const key=u=>'treniruika:preview:new:'+u.module+':'+u.variant+':'+u.version;
+function unseen(u){const t=Date.parse(u.publishedAt),age=Date.now()-t;if(!Number.isFinite(t)||age<0||age>=day)return false;try{return !memory.has(key(u))&&localStorage.getItem(key(u))!=='1'}catch(_){return !memory.has(key(u))}}
+function matches(m,n){return updates.filter(u=>u.module===m&&(n==null||u.variant===n))}
+function has(m,n){return matches(m,n).some(unseen)}
+function seen(m,n){for(const u of matches(m,n)){if(!unseen(u))continue;memory.add(key(u));try{localStorage.setItem(key(u),'1')}catch(_){}}refresh()}
+function draw(el){const old=Array.from(el.children).find(x=>x.classList.contains('tk-new-badge'));if(el._tkNewCheck()){if(!old){const b=document.createElement('span');b.className='tk-new-badge';b.textContent='NEW';el.append(b)}}else if(old)old.remove()}
+function mark(el,check){if(!el)return;el._tkNewCheck=check;el.setAttribute('data-tk-new','');draw(el)}
+function refresh(){document.querySelectorAll('[data-tk-new]').forEach(el=>{if(el._tkNewCheck)draw(el)})}
+const path=location.pathname.match(/(?:^|\/)(trainers\/[^/]+\/[^/]+\/[^/]+\/)(?:index\.html|variant-\d+\.html)?$/), module=path?path[1]+'index.html':null;
+function variantBadge(el,n){if(module&&el)mark(el.closest('.tk-menu-card,.variant-card')||el,()=>has(module,n))}
+function open(n){if(module)seen(module,n)}
+window.TrainerUpdates=Object.freeze({has,mark,variantBadge,open});
+const direct=location.pathname.match(/\/variant-(\d+)\.html$/);if(direct)open(Number(direct[1]));
+window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);window.setInterval(refresh,1000);
+})();
+;
+window.TrainerAnalytics=Object.freeze({goal(){return false},navigate(_name,url){const m=window.TRAINER_CATALOG.modules.find(m=>m.url===url);const d=document.getElementById('previewWork');document.getElementById('previewWorkTitle').textContent=m?.title||'Тренажёр';const r=document.getElementById('previewVariants');r.replaceChildren(...Array.from({length:m?.variants||0},(_,i)=>{const s=document.createElement('span');s.textContent='Вариант '+(i+1);return s}));d.showModal()}});document.getElementById('previewCloseWork').onclick=()=>document.getElementById('previewWork').close();
+;
+(()=>{const dialog=document.getElementById('supportDialog'),open=document.getElementById('supportOpen'),close=document.getElementById('supportClose');open.addEventListener('click',()=>{dialog.showModal();window.TrainerAnalytics?.goal('support_open');});dialog.querySelector('.support-pay')?.addEventListener('click',()=>{window.TrainerAnalytics?.goal('support_click');});close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});dialog.addEventListener('close',()=>open.focus());})();
+;
+(()=>{"use strict";const c=window.TRAINER_CATALOG;const params=new URLSearchParams(location.search);let grade=c.grades.includes(Number(params.get("grade")))?Number(params.get("grade")):2,subject=c.subjects.some(s=>s.id===params.get("subject"))?params.get("subject"):"russian";const by=id=>document.getElementById(id);function node(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}function render(){by("workspaceGrade").textContent=grade+" класс";by("workspaceTitle").textContent="Тренажёры";const u=new URL(location.href);u.searchParams.set("grade",grade);u.searchParams.set("subject",subject);(()=>{try{history.replaceState(null,"",u)}catch(_){}})();by("grades").replaceChildren(...c.grades.map(g=>{const b=node("button",g+" класс");b.setAttribute("aria-pressed",String(g===grade));window.TrainerUpdates?.mark(b,()=>c.modules.some(m=>m.grade===g&&window.TrainerUpdates.has(m.url)));b.onclick=()=>{window.TrainerAnalytics?.goal('grade_select');grade=g;render();by("grades").children[c.grades.indexOf(g)].focus()};return b}));const available=c.subjects.filter(s=>c.modules.some(m=>m.grade===grade&&m.subject===s.id));by("subjectsHeading").hidden=!available.length;by("subjects").hidden=!available.length;const emptyRoot=by("modules");if(!available.length){by("subjects").replaceChildren();emptyRoot.replaceChildren(node("p","Здесь пока ничего нет","catalog-empty"));return}if(!available.some(s=>s.id===subject)){subject=available[0].id;u.searchParams.set("subject",subject);(()=>{try{history.replaceState(null,"",u)}catch(_){}})()}by("subjects").replaceChildren(...available.map(s=>{const b=node("button");b.append(node("span",s.icon),document.createTextNode(s.name));b.setAttribute("aria-pressed",String(s.id===subject));window.TrainerUpdates?.mark(b,()=>c.modules.some(m=>m.grade===grade&&m.subject===s.id&&window.TrainerUpdates.has(m.url)));b.onclick=()=>{window.TrainerAnalytics?.goal('subject_select');subject=s.id;render();by("subjects").children[available.indexOf(s)].focus()};return b}));by("workspaceTitle").textContent=available.find(s=>s.id===subject).name;const root=by("modules");root.replaceChildren(node("h2","Тренажёры"));const list=c.modules.filter(m=>m.grade===grade&&m.subject===subject);if(!list.length){root.append(node("p","Для этого класса и предмета тренажёры пока не добавлены.","muted"));return}const grid=node("div",null,"subjects trainer-buttons");for(const m of list){const b=node("button",null,"trainer-button");b.type="button";b.append(node("span","📝"),document.createTextNode(m.title));if(m.variants)b.append(node("small","Вариантов: "+m.variants));window.TrainerUpdates?.mark(b,()=>window.TrainerUpdates.has(m.url));if(m.url){b.onclick=()=>{if(window.TrainerAnalytics)window.TrainerAnalytics.navigate('test_select',m.url);else location.assign(m.url);}}else{b.disabled=true;b.append(node("small","Скоро"))}grid.append(b)}root.append(grid)}render()})();</script></body></html>
