@@ -1,4 +1,4 @@
-/* Portal shell — catalogue prototype; trainer pages are unchanged. */
+/* Shared portal shell — catalogue and trainer pages. */
 :root{--portal-gutter:25px;--portal-line:#d5e8e5;--portal-teal:#087e83;--portal-orange:#d96319}
 body.portal-page{min-height:100vh}
 .portal-page>header{max-width:none;padding:12px var(--portal-gutter);margin:0;background:#fff;border-bottom:1px solid var(--portal-line);min-height:78px}
@@ -66,3 +66,23 @@ body.portal-page{min-height:100vh}
 @media(max-width:900px){.portal-trainer .tk-menu .tk-menu-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.portal-page .portal-sidebar{position:static;min-height:0}.portal-page .portal-workspace.portal-trainer{padding:0;min-height:300px}.portal-trainer>header{padding:12px}.portal-trainer .tk-work-card{padding:16px}}
 @media(max-width:460px){.portal-trainer .tk-work-actions{grid-template-columns:1fr 1fr}.portal-trainer .tk-work-actions>button:nth-child(2){grid-column:1/-1;grid-row:2;justify-self:center}.portal-trainer .tk-work-actions>button:last-child{grid-column:2;grid-row:1}}
+
+/* Native mathematics menu and exercise geometry. */
+.portal-trainer.portal-math #app{width:100%;max-width:none;margin:0;padding:0}
+.portal-trainer.portal-math #app .hero{display:block;text-align:center;padding:10px 12px 12px;background:rgba(255,255,255,.82);border-radius:18px}
+.portal-trainer.portal-math #app .panel:has(.variant-card){background:transparent;box-shadow:none;border:0;padding:0}
+.portal-trainer.portal-math #app .cards{margin-top:20px}
+.portal-trainer.portal-math #app .variant-card{background:rgba(255,255,255,.96)}
+.portal-trainer.portal-math #app .help{background:rgba(239,247,246,.96);color:#526b6b;border-color:#d5e8e5}
+.portal-trainer.portal-math #app .pill{color:#087e83}
+.portal-trainer.portal-math .top-in{max-width:none;padding:0;width:100%}
+.portal-trainer.portal-math .top-in .brand{font-size:19px;color:#163d40}
+.portal-trainer.portal-math:has(.variant-card)>header{display:none}
+.portal-page>header .brand{display:inline-flex;align-items:center;text-decoration:none;color:#087e83;font-weight:900;line-height:1.12}
+.portal-page>header .brand-name{color:#087e83}
+.portal-page>header .brand-name span{color:#d96319}
+.portal-page>header{border-radius:0;color:#163d40;flex-wrap:wrap}
+.portal-page .portal-sidebar button[aria-pressed=true]:not(.subjects button){background:#087e83;color:#fff;border-color:#087e83}
+.portal-trainer .question-card{min-width:0}
+.portal-trainer .variant-visuals img{max-width:100%}
+@media(max-width:900px){.portal-trainer.portal-math #app .cards{grid-template-columns:1fr}}
