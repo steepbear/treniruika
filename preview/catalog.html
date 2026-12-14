@@ -144,7 +144,7 @@ function showPreviewVariants(url){
  const grid=previewNode('div','tk-menu-grid'),note=previewNode('p','portal-variant-preview-note','');note.hidden=true;note.setAttribute('role','status');
  data.cards.slice(0,m.variants).forEach(([title,details,count],i)=>{
   const card=previewNode('div','tk-menu-card'),btn=previewNode('button','tk-menu-start','Начать вариант');btn.type='button';
-  btn.onclick=()=>{if(m.subject==='russian'){location.assign('russian.html?variant='+(i+1));return}note.hidden=false;note.textContent='Вариант № '+(i+1)+' выбран. В этом предпросмотре запуск заданий отключён.';note.scrollIntoView({block:'nearest'});};
+  btn.onclick=()=>{if(m.subject==='russian'||m.subject==='math'||m.subject==='world'){location.assign((m.subject==='world'&&i===2?'world-3':m.subject)+'.html?variant='+(i+1));return}note.hidden=false;note.textContent='Вариант № '+(i+1)+' выбран. В этом предпросмотре запуск заданий отключён.';note.scrollIntoView({block:'nearest'});};
   card.append(previewNode('span','tk-menu-pill','Вариант № '+(i+1)),previewNode('h2','',title),previewNode('p','',details),previewNode('p','',count+' заданий • ответы в конце'),btn);
   window.TrainerUpdates?.mark(card,()=>window.TrainerUpdates.has(m.url,i+1));grid.append(card);
  });
