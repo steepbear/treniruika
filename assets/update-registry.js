@@ -13,4 +13,6 @@ window.TRAINER_UPDATES=[
     "version": "russian4-20261214-144632-v5",
     "publishedAt": "2026-12-14T14:46:32+03:00"
   }
+,
+  {"module":"trainers/2/world/4/index.html","variant":2,"version":"world4-v2-20261215","publishedAt":"2026-12-15T18:53:00+03:00"}
 ];
