@@ -1,0 +1,9 @@
+/* Common post-completion review; higher specificity than subject card styles. */
+#app [data-review-correct]{border:1px solid #a8d7bc;border-left:6px solid #25844e;background:#f4fbf6;border-radius:12px;padding:16px;margin:12px 0}
+#app [data-review-correct="false"]{border-color:#e5b1ae;border-left-color:#c34d46;background:#fff5f4}
+#app [data-review-correct="false"] h3,#app [data-review-correct="false"]>h2,#app [data-review-correct="false"]>strong{color:#a12626}
+#app [data-review-correct][hidden],#app .tk-review-empty[hidden]{display:none!important}
+#app .tk-review-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#app .tk-review-controls button{font:inherit;font-weight:600;border:1px solid #b9d1d0;border-radius:12px;padding:10px 15px;background:#fff;color:#163d40;cursor:pointer;min-height:44px}
+#app .tk-review-controls button[aria-pressed="true"]{background:#087e83;color:#fff;border-color:#087e83}
+#app .tk-review-empty{color:#25844e;font-weight:600}
