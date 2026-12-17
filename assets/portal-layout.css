@@ -1,0 +1,88 @@
+/* Shared portal shell — catalogue and trainer pages. */
+:root{--portal-gutter:25px;--portal-line:#d5e8e5;--portal-teal:#087e83;--portal-orange:#d96319}
+body.portal-page{min-height:100vh}
+.portal-page>header{max-width:none;padding:12px var(--portal-gutter);margin:0;background:#fff;border-bottom:1px solid var(--portal-line);min-height:78px}
+.portal-page header .brand{font-size:clamp(28px,3vw,40px);gap:10px}
+.portal-page header .brand img{width:53px;height:56px}
+.portal-header-note{color:#526b6b;font-size:14px;text-align:right}
+.portal-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:var(--portal-gutter);padding:var(--portal-gutter);flex:1;align-items:stretch;width:100%}
+.portal-sidebar,.portal-workspace{border-radius:18px;min-width:0}
+.portal-sidebar{background:rgba(255,255,255,.78);border:1px solid var(--portal-line)}
+.portal-workspace{background:transparent;border:0}
+.portal-sidebar{display:flex;flex-direction:column;padding:18px 14px;gap:12px}
+.portal-sidebar h2{margin:0 0 8px;font-size:13px;font-weight:750;color:#526b6b}
+.portal-sidebar .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.portal-sidebar .filters button{font-size:13px;min-width:0;padding:10px 3px;border-radius:10px}
+.portal-sidebar #grades button:has(>.tk-new-badge){padding:20px 3px 4px}
+.portal-sidebar .subjects{display:flex;flex-direction:column;gap:7px}
+.portal-sidebar .subjects button{display:flex;align-items:center;gap:10px;flex:none;width:100%;min-width:0;text-align:left;padding:13px 10px;border:1px solid transparent;border-radius:11px;font-size:16px;background:transparent}
+.portal-sidebar .subjects button>span:not(.tk-new-badge){display:inline-block;font-size:22px;flex:none}
+.portal-sidebar .subjects button[aria-pressed=true]{background:#e0f3ef;border-color:#b9ded8;color:#086a6e;box-shadow:inset 4px 0 0 var(--portal-teal)}
+.portal-sidebar .subjects button:not([aria-pressed=true]):hover{background:#f1f8f6}
+.portal-sidebar .subjects button:has(>.tk-new-badge){padding-right:42px}
+.portal-sidebar .support-area{margin-top:auto;padding:20px 0 0;width:100%}
+.portal-sidebar .support-tile{width:100%;padding:10px;gap:8px;box-shadow:none;border-radius:12px}
+.portal-sidebar .support-tile img{width:40px;height:42px}
+.portal-sidebar .support-tile-label{font-size:14px}
+.portal-page .portal-workspace{width:100%;max-width:none;margin:0;padding:24px;min-height:440px}
+.portal-context{color:#526b6b;font-size:14px;margin:0 0 5px}
+.portal-workspace h1{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 10px;color:#163d40}
+.portal-workspace #modules>h2{font-size:18px;margin:24px 0 12px;border-top:1px solid var(--portal-line);padding-top:18px}
+.portal-workspace .trainer-buttons{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.portal-workspace .trainer-buttons button{font-size:17px;min-height:125px;padding:20px;border-radius:14px}
+.portal-workspace .trainer-buttons button>span{font-size:28px}
+.portal-workspace .trainer-buttons small{font-size:14px}
+.portal-workspace .catalog-empty{margin-top:22px}
+@media(max-width:760px){.portal-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.portal-page>header{padding:10px 14px}.portal-header-note{display:none}.portal-sidebar{padding:12px;gap:10px}.portal-sidebar .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px}.portal-sidebar .subjects button{font-size:14px;padding:10px 7px}.portal-sidebar .support-area{padding:2px 0 0;margin-top:0}.portal-sidebar .support-tile{width:auto}.portal-page .portal-workspace{padding:18px;min-height:300px}}
+
+/* Variant cards follow the existing trainer menu, not a modal. */
+.portal-workspace .portal-variant-view .tk-menu{background:transparent;border:0;box-shadow:none;padding:0}
+.portal-workspace .portal-variant-view .tk-menu-intro{padding:10px 12px 12px;background:rgba(255,255,255,.82);border-radius:18px}
+.portal-workspace .portal-variant-view .tk-menu-grid{margin-top:20px}
+.portal-workspace .portal-variant-view .tk-menu-card{background:rgba(255,255,255,.96)}
+.portal-workspace .portal-variant-view .tk-menu-help{background:rgba(239,247,246,.96)}
+.portal-back{display:inline-flex;align-items:center;margin:0 0 15px;padding:8px 14px;background:#fff;border:1px solid #d5e8e5;border-radius:10px;color:#087e83;font-size:14px}
+.portal-variant-view[hidden],#catalog[hidden]{display:none}
+.portal-variant-preview-note{margin-top:12px;padding:12px;border-radius:10px;background:#fff;color:#526b6b;font-size:14px}
+@media(max-width:900px){.portal-workspace .portal-variant-view .tk-menu-grid{grid-template-columns:1fr}}
+
+/* Trainer shell: preserve native trainer layout and controls. */
+.portal-page .portal-workspace.portal-trainer{margin:0;max-width:none;width:100%;padding:0 12px 24px;min-width:0}
+.portal-trainer #app{min-width:0}
+.portal-trainer .tk-menu{background:transparent;border:0;box-shadow:none;padding:0}
+.portal-trainer .tk-menu .tk-menu-intro{padding:10px 12px 12px;background:rgba(255,255,255,.82);border-radius:18px}
+.portal-trainer .tk-menu .tk-menu-grid{margin-top:20px}
+.portal-trainer .tk-menu .tk-menu-card{background:rgba(255,255,255,.96)}
+.portal-trainer .tk-menu .tk-menu-help{background:rgba(239,247,246,.96)}
+.portal-trainer.tk-menu-page>header{display:none}
+.portal-trainer>header{background:rgba(255,255,255,.94);border:1px solid #d5e8e5;border-radius:14px;padding:14px 18px;max-width:none;margin:0}
+.portal-trainer>header h1{font-size:clamp(20px,2.4vw,27px);margin:0}
+.portal-trainer .tk-menu .tk-menu-intro h1{font-size:clamp(28px,4vw,40px)}
+.portal-trainer .tk-work-card{padding:clamp(16px,2.5vw,36px)}
+.portal-trainer .tk-work-card .tk-work-title{margin:4px 0 24px}
+.portal-trainer .tk-work-card .cols{min-width:0}
+.portal-trainer .tk-work-card .zone{overflow-wrap:anywhere;min-width:0}
+.portal-page .portal-sidebar{align-self:start;position:sticky;top:15px;min-height:min(520px,calc(100vh - 128px))}
+@media(max-width:900px){.portal-trainer .tk-menu .tk-menu-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.portal-page .portal-sidebar{position:static;min-height:0}.portal-page .portal-workspace.portal-trainer{padding:0;min-height:300px}.portal-trainer>header{padding:12px}.portal-trainer .tk-work-card{padding:16px}}
+@media(max-width:460px){.portal-trainer .tk-work-actions{grid-template-columns:1fr 1fr}.portal-trainer .tk-work-actions>button:nth-child(2){grid-column:1/-1;grid-row:2;justify-self:center}.portal-trainer .tk-work-actions>button:last-child{grid-column:2;grid-row:1}}
+
+/* Native mathematics menu and exercise geometry. */
+.portal-trainer.portal-math #app{width:100%;max-width:none;margin:0;padding:0}
+.portal-trainer.portal-math #app .hero{display:block;text-align:center;padding:10px 12px 12px;background:rgba(255,255,255,.82);border-radius:18px}
+.portal-trainer.portal-math #app .panel:has(.variant-card){background:transparent;box-shadow:none;border:0;padding:0}
+.portal-trainer.portal-math #app .cards{margin-top:20px}
+.portal-trainer.portal-math #app .variant-card{background:rgba(255,255,255,.96)}
+.portal-trainer.portal-math #app .help{background:rgba(239,247,246,.96);color:#526b6b;border-color:#d5e8e5}
+.portal-trainer.portal-math #app .pill{color:#087e83}
+.portal-trainer.portal-math .top-in{max-width:none;padding:0;width:100%}
+.portal-trainer.portal-math .top-in .brand{font-size:19px;color:#163d40}
+.portal-trainer.portal-math:has(.variant-card)>header{display:none}
+.portal-page>header .brand{display:inline-flex;align-items:center;text-decoration:none;color:#087e83;font-weight:900;line-height:1.12}
+.portal-page>header .brand-name{color:#087e83}
+.portal-page>header .brand-name span{color:#d96319}
+.portal-page>header{border-radius:0;color:#163d40;flex-wrap:wrap}
+.portal-page .portal-sidebar button[aria-pressed=true]:not(.subjects button){background:#087e83;color:#fff;border-color:#087e83}
+.portal-trainer .question-card{min-width:0}
+.portal-trainer .variant-visuals img{max-width:100%}
+@media(max-width:900px){.portal-trainer.portal-math #app .cards{grid-template-columns:1fr}}
