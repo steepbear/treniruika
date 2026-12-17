@@ -20,7 +20,7 @@ body.portal-page{min-height:100vh}
 .portal-sidebar .subjects button[aria-pressed=true]{background:#e0f3ef;border-color:#b9ded8;color:#086a6e;box-shadow:inset 4px 0 0 var(--portal-teal)}
 .portal-sidebar .subjects button:not([aria-pressed=true]):hover{background:#f1f8f6}
 .portal-sidebar .subjects button:has(>.tk-new-badge){padding-right:42px}
-.portal-sidebar .support-area{margin-top:auto;padding:20px 0 0;width:100%}
+.portal-sidebar .support-area{margin-top:auto;padding:16px 0 0;width:100%;border-top:1px solid var(--portal-line)}
 .portal-sidebar .support-tile{width:100%;padding:10px;gap:8px;box-shadow:none;border-radius:12px}
 .portal-sidebar .support-tile img{width:40px;height:42px}
 .portal-sidebar .support-tile-label{font-size:14px}
@@ -33,7 +33,7 @@ body.portal-page{min-height:100vh}
 .portal-workspace .trainer-buttons button>span{font-size:28px}
 .portal-workspace .trainer-buttons small{font-size:14px}
 .portal-workspace .catalog-empty{margin-top:22px}
-@media(max-width:760px){.portal-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.portal-page>header{padding:10px 14px}.portal-header-note{display:none}.portal-sidebar{padding:12px;gap:10px}.portal-sidebar .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px}.portal-sidebar .subjects button{font-size:14px;padding:10px 7px}.portal-sidebar .support-area{padding:2px 0 0;margin-top:0}.portal-sidebar .support-tile{width:auto}.portal-page .portal-workspace{padding:18px;min-height:300px}}
+@media(max-width:760px){.portal-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.portal-page>header{padding:10px 14px}.portal-header-note{display:none}.portal-sidebar{padding:12px;gap:10px}.portal-sidebar .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px}.portal-sidebar .subjects button{font-size:14px;padding:10px 7px}.portal-sidebar .support-area{padding:12px 0 0;margin-top:0}.portal-sidebar .support-tile{width:auto}.portal-page .portal-workspace{padding:18px;min-height:300px}}
 
 /* Variant cards follow the existing trainer menu, not a modal. */
 .portal-workspace .portal-variant-view .tk-menu{background:transparent;border:0;box-shadow:none;padding:0}
@@ -62,7 +62,13 @@ body.portal-page{min-height:100vh}
 .portal-trainer .tk-work-card .tk-work-title{margin:4px 0 24px}
 .portal-trainer .tk-work-card .cols{min-width:0}
 .portal-trainer .tk-work-card .zone{overflow-wrap:anywhere;min-width:0}
-.portal-page .portal-sidebar{align-self:start;position:sticky;top:15px;min-height:min(520px,calc(100vh - 128px))}
+.portal-page .portal-sidebar{align-self:start;position:sticky;top:var(--portal-gutter)}
+@media(min-width:761px){
+  .portal-page .portal-layout{min-height:calc(100vh - 81px);min-height:calc(100dvh - 81px)}
+  .portal-page .portal-sidebar{height:calc(100vh - 81px - 2 * var(--portal-gutter));height:calc(100dvh - 81px - 2 * var(--portal-gutter));min-height:0}
+  .portal-page .portal-sidebar>nav{min-height:0;overflow:auto;flex:0 1 auto}
+  .portal-page .portal-sidebar .support-area{flex-shrink:0}
+}
 @media(max-width:900px){.portal-trainer .tk-menu .tk-menu-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.portal-page .portal-sidebar{position:static;min-height:0}.portal-page .portal-workspace.portal-trainer{padding:0;min-height:300px}.portal-trainer>header{padding:12px}.portal-trainer .tk-work-card{padding:16px}}
 @media(max-width:460px){.portal-trainer .tk-work-actions{grid-template-columns:1fr 1fr}.portal-trainer .tk-work-actions>button:nth-child(2){grid-column:1/-1;grid-row:2;justify-self:center}.portal-trainer .tk-work-actions>button:last-child{grid-column:2;grid-row:1}}
