@@ -19,7 +19,8 @@ for(const p of files.filter(p=>/\.(js|html|css)$/.test(p))){
 const box={window:{},document:{querySelector:()=>({}),getElementById:()=>({})},localStorage:{getItem:()=>null},console};
 function evalCode(s,expr){const c=vm.createContext({...box,window:{addEventListener(){}}});return vm.runInContext(s+'\n'+expr,c);}
 const catalog=evalCode(read('catalog.js'),'window.TRAINER_CATALOG');
-assert.equal(catalog.modules.reduce((n,m)=>n+m.variants,0),12);
+for(const [subject,variants] of [['russian',5],['math',4],['world',3]])assert.equal(catalog.modules.find(m=>m.url==='trainers/2/'+subject+'/4/index.html')?.variants,variants);
+assert.equal(new Set(catalog.modules.map(m=>m.url)).size,catalog.modules.length);
 for(const m of catalog.modules){assert(fs.existsSync(m.url));assert(catalog.grades.includes(m.grade));assert(catalog.subjects.some(s=>s.id===m.subject));}
 const root='trainers/2/';
 const core=read('assets/trainer-core.js')+'\n';
@@ -51,4 +52,5 @@ const vscript=core+read(root+'world/4/questions/variant-3.js')+'\n'+read(root+'w
 const vn=evalCode(vscript,'Q.filter(q=>q.kind!=="learn").map(q=>[correct(q,q.ans),correct(q,undefined)])');
 assert.equal(vn.length,52);for(const row of vn)assert.deepEqual(Array.from(row),[true,false]);
 const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),decodeURIComponent(img))),img);
+new vm.Script(read('templates/trainer/trainer.js.tpl'));new vm.Script(read('templates/trainer/questions/variant-1.js.tpl'));
 console.log('Static checks:',checked,'files; 12 variants; 242 answer-key / empty-answer checks (not independent source verification).');
