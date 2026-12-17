@@ -22,11 +22,13 @@ const catalog=evalCode(read('catalog.js'),'window.TRAINER_CATALOG');
 assert.equal(catalog.modules.reduce((n,m)=>n+m.variants,0),12);
 for(const m of catalog.modules){assert(fs.existsSync(m.url));assert(catalog.grades.includes(m.grade));assert(catalog.subjects.some(s=>s.id===m.subject));}
 const root='trainers/2/';
+const core=read('assets/trainer-core.js')+'\n';
 const dataFor=(subject,count)=>Array.from({length:count},(_,i)=>read(root+subject+'/4/questions/variant-'+(i+1)+'.js')).join('\n')+'\n';
-const russian=dataFor('russian',5)+read(root+'russian/4/trainer.js').replace(/home\(\);\s*$/,'');
+const russian=core+dataFor('russian',5)+read(root+'russian/4/trainer.js').replace(/home\(\);\s*$/,'');
+assert.deepEqual(Array.from(evalCode(core,"[TrainerCore.count([1,2,3],x=>x>1),TrainerCore.progress(3,4),TrainerCore.clampIndex(99,15),TrainerCore.nextLabel(15,15),TrainerCore.nextLabel(0,15)]")),[2,75,14,'Завершить работу','Дальше →']);
 const rn=evalCode(russian,'DATA.map(v=>v.map(q=>[correct(q,q.ans),answered(q,q.ans),correct(q,initial(q))]))');
 assert.equal(rn.length,5);for(const v of rn){assert.equal(v.length,18);for(const row of v)assert.deepEqual(Array.from(row),[true,true,false]);}
-const math=dataFor('math',4)+read(root+'math/4/trainer.js').replace(/\$\('#menuButton'\)\.onclick=menu;\s*render\(\);\s*$/,'');
+const math=core+dataFor('math',4)+read(root+'math/4/trainer.js').replace(/\$\('#menuButton'\)\.onclick=menu;\s*render\(\);\s*$/,'');
 const mn=evalCode(math,`variants.map(v=>v.map(q=>{let a;switch(q.type){
 case 'match':a=Object.fromEntries(q.left.map((l,i)=>[i,l.answer]));break;
 case 'checkbox':a=q.options.flatMap((o,i)=>o.correct?[i]:[]);break;
@@ -41,7 +43,7 @@ case 'table':a=Object.fromEntries(q.blanks.map(k=>[k,q.columns[Number(k[2])][Num
 default:throw Error(q.type)}
 return [correct(q,a),questionComplete(q,a),correct(q,undefined)]}))`);
 assert.equal(mn.length,4);for(const v of mn){assert.equal(v.length,15);for(const row of v)assert.deepEqual(Array.from(row),[true,true,false]);}
-const world=dataFor('world',2)+read(root+'world/4/trainer.js').replace(/document\.getElementById\('worldHome'\)\.onclick=[^\n]+home\(\);\s*$/,'');
+const world=core+dataFor('world',2)+read(root+'world/4/trainer.js').replace(/document\.getElementById\('worldHome'\)\.onclick=[^\n]+home\(\);\s*$/,'');
 const wn=evalCode(world,'BANK.map(v=>{questions=v;answers=v.map(q=>q.t==="p"?Object.fromEntries(q.rows):q.a);return v.map((q,i)=>{const good=correct(i)&&complete(i);answers[i]=q.t==="p"?{}:[];return [good,correct(i)]})})');
 assert.equal(wn.length,2);for(const v of wn){assert.equal(v.length,20);for(const row of v)assert.deepEqual(Array.from(row),[true,false]);}
 const vp=root+'world/4/variant-3.html';
