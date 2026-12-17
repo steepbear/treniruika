@@ -12,7 +12,7 @@ for(const p of files.filter(p=>/\.(js|html|css)$/.test(p))){
  if(p.endsWith('.html'))for(const m of s.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc=/.test(m[1]))new vm.Script(m[2],{filename:p});
  if(p.endsWith('.html'))for(const m of s.matchAll(/\b(?:src|href)=["']([^"'<>\x60]+)["']/g)){
   const u=m[1];if(/^(https?:|#|data:|mailto:|\/)|[$\{\}]/.test(u))continue;
-  assert(fs.existsSync(path.resolve(path.dirname(p),u.split(/[?#]/)[0])),p+' missing '+u);
+  assert(fs.existsSync(path.resolve(path.dirname(p),decodeURIComponent(u.split(/[?#]/)[0]))),p+' missing '+u);
  }
  checked++;
 }
@@ -47,5 +47,5 @@ const vp=root+'world/4/variant-3.html';
 const vscript=[...read(vp).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/.test(m[1])).map(m=>m[2]).join('\n').replace(/home\(\);\s*$/,'');
 const vn=evalCode(vscript,'Q.filter(q=>q.kind!=="learn").map(q=>[correct(q,q.ans),correct(q,undefined)])');
 assert.equal(vn.length,52);for(const row of vn)assert.deepEqual(Array.from(row),[true,false]);
-const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),img)),img);
+const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),decodeURIComponent(img))),img);
 console.log('Static checks:',checked,'files; 12 variants; 242 answer-key / empty-answer checks (not independent source verification).');
