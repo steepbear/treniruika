@@ -47,7 +47,7 @@ const world=core+dataFor('world',2)+read(root+'world/4/trainer.js').replace(/doc
 const wn=evalCode(world,'BANK.map(v=>{questions=v;answers=v.map(q=>q.t==="p"?Object.fromEntries(q.rows):q.a);return v.map((q,i)=>{const good=correct(i)&&complete(i);answers[i]=q.t==="p"?{}:[];return [good,correct(i)]})})');
 assert.equal(wn.length,2);for(const v of wn){assert.equal(v.length,20);for(const row of v)assert.deepEqual(Array.from(row),[true,false]);}
 const vp=root+'world/4/variant-3.html';
-const vscript=[...read(vp).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/.test(m[1])).map(m=>m[2]).join('\n').replace(/home\(\);\s*$/,'');
+const vscript=core+read(root+'world/4/questions/variant-3.js')+'\n'+read(root+'world/4/variant-3.js').replace(/home\(\);\s*$/,'');
 const vn=evalCode(vscript,'Q.filter(q=>q.kind!=="learn").map(q=>[correct(q,q.ans),correct(q,undefined)])');
 assert.equal(vn.length,52);for(const row of vn)assert.deepEqual(Array.from(row),[true,false]);
 const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),decodeURIComponent(img))),img);
