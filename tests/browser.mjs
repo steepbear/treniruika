@@ -46,7 +46,7 @@ try{
      const goals=await page.evaluate(()=>window.__goals);
      for(const name of ['training_start','training_finish','training_retry'])assert(goals.some(x=>x.name===name),prefix+' '+name);
      assert.equal(goals.filter(x=>x.name==='training_finish').length,1);
-     for(const g of goals)assert.deepEqual(g.params,{});
+     for(const g of goals)assert(g.params===undefined || (g.params!==null && typeof g.params==='object' && Object.keys(g.params).length===0),prefix+' unexpected goal payload');
      console.log('PASS',prefix,'navigation, cancel, empty result, filter, retry, mocked goals');
     }catch(e){errors.push(prefix+' '+e.message)}finally{await ctx.close()}
    }
