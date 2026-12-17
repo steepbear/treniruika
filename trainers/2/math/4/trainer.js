@@ -29,7 +29,7 @@ function createVariant(c){
  q.push(match('Соедини равенство и название выделенного элемента в нём.',c.fifteen,allKinds));
  return q;
 }
-const configs=[MATH_VARIANT_1,MATH_VARIANT_2,MATH_VARIANT_3,MATH_VARIANT_4];
+const configs=[MATH_VARIANT_1(),MATH_VARIANT_2(),MATH_VARIANT_3(),MATH_VARIANT_4()];
 const variants=configs.map(createVariant);
 let sessions={};try{sessions=JSON.parse(localStorage.getItem('math-work4-sessions')||'{}')||{}}catch(e){}
 let run=null;
