@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+const read=p=>fs.readFileSync(p,'utf8');
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')?[]:e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
+const files=walk('.'); let checked=0;
+for(const p of files.filter(p=>/\.(js|html|css)$/.test(p))){
+ const s=read(p);
+ assert(!/data:image\/[^;]+;base64,/i.test(s),p+' embedded image');
+ if(p.endsWith('.js'))new vm.Script(s,{filename:p});
+ if(p.endsWith('.html'))for(const m of s.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc=/.test(m[1]))new vm.Script(m[2],{filename:p});
+ if(p.endsWith('.html'))for(const m of s.matchAll(/\b(?:src|href)=["']([^"'<>\x60]+)["']/g)){
+  const u=m[1];if(/^(https?:|#|data:|mailto:|\/)|[$\{\}]/.test(u))continue;
+  assert(fs.existsSync(path.resolve(path.dirname(p),u.split(/[?#]/)[0])),p+' missing '+u);
+ }
+ checked++;
+}
+const box={window:{},document:{querySelector:()=>({}),getElementById:()=>({})},localStorage:{getItem:()=>null},console};
+function evalCode(s,expr){const c=vm.createContext({...box,window:{addEventListener(){}}});return vm.runInContext(s+'\n'+expr,c);}
+const catalog=evalCode(read('catalog.js'),'window.TRAINER_CATALOG');
+assert.equal(catalog.modules.reduce((n,m)=>n+m.variants,0),12);
+for(const m of catalog.modules){assert(fs.existsSync(m.url));assert(catalog.grades.includes(m.grade));assert(catalog.subjects.some(s=>s.id===m.subject));}
+const root='trainers/2/';
+const russian=read(root+'russian/4/trainer.js').replace(/home\(\);\s*$/,'');
+const rn=evalCode(russian,'DATA.map(v=>v.map(q=>[correct(q,q.ans),answered(q,q.ans),correct(q,initial(q))]))');
+assert.equal(rn.length,5);for(const v of rn){assert.equal(v.length,18);for(const row of v)assert.deepEqual(Array.from(row),[true,true,false]);}
+const math=read(root+'math/4/trainer.js').replace(/\$\('#menuButton'\)\.onclick=menu;\s*render\(\);\s*$/,'');
+const mn=evalCode(math,`variants.map(v=>v.map(q=>{let a;switch(q.type){
+case 'match':a=Object.fromEntries(q.left.map((l,i)=>[i,l.answer]));break;
+case 'checkbox':a=q.options.flatMap((o,i)=>o.correct?[i]:[]);break;
+case 'radio':a=q.options.findIndex(o=>o.correct);break;
+case 'diagram':a=q.correct;break;
+case 'equation':a={a:q.a,b:q.b,op:q.op,result:q.result,answer:q.result};break;
+case 'numeric':a=q.answer;break;
+case 'barEquation':a={op:'−',answer:q.answer};break;
+case 'unknown':a={total:String(q.total),short:'?',difference:String(q.diff)};break;
+case 'sentences':a=Object.fromEntries(q.rows.map((r,i)=>[i,r.answer]));break;
+case 'table':a=Object.fromEntries(q.blanks.map(k=>[k,q.columns[Number(k[2])][Number(k[0])]]));break;
+default:throw Error(q.type)}
+return [correct(q,a),questionComplete(q,a),correct(q,undefined)]}))`);
+assert.equal(mn.length,4);for(const v of mn){assert.equal(v.length,15);for(const row of v)assert.deepEqual(Array.from(row),[true,true,false]);}
+const world=read(root+'world/4/trainer.js').replace(/document\.getElementById\('worldHome'\)\.onclick=[^\n]+home\(\);\s*$/,'');
+const wn=evalCode(world,'BANK.map(v=>{questions=v;answers=v.map(q=>q.t==="p"?Object.fromEntries(q.rows):q.a);return v.map((q,i)=>{const good=correct(i)&&complete(i);answers[i]=q.t==="p"?{}:[];return [good,correct(i)]})})');
+assert.equal(wn.length,2);for(const v of wn){assert.equal(v.length,20);for(const row of v)assert.deepEqual(Array.from(row),[true,false]);}
+const vp=root+'world/4/variant-3.html';
+const vscript=[...read(vp).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/.test(m[1])).map(m=>m[2]).join('\n').replace(/home\(\);\s*$/,'');
+const vn=evalCode(vscript,'Q.filter(q=>q.kind!=="learn").map(q=>[correct(q,q.ans),correct(q,undefined)])');
+assert.equal(vn.length,52);for(const row of vn)assert.deepEqual(Array.from(row),[true,false]);
+const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),img)),img);
+console.log('Static checks:',checked,'files; 12 variants; 242 answer-key / empty-answer checks (not independent source verification).');
