@@ -54,3 +54,11 @@ assert.equal(vn.length,52);for(const row of vn)assert.deepEqual(Array.from(row),
 const imgs=evalCode(vscript,'Q.flatMap(q=>[q.img,...(q.images||[])].filter(Boolean))');for(const img of imgs)assert(fs.existsSync(path.join(path.dirname(vp),decodeURIComponent(img))),img);
 new vm.Script(read('templates/trainer/trainer.js.tpl'));new vm.Script(read('templates/trainer/questions/variant-1.js.tpl'));
 console.log('Static checks:',checked,'files; 12 variants; 242 answer-key / empty-answer checks (not independent source verification).');
+
+const readingRoot='trainers/2/reading/1/';
+assert.equal(catalog.modules.find(m=>m.url===readingRoot+'index.html')?.variants,2);
+const reading=evalCode(read(readingRoot+'questions/bank.js')+'\n'+read(readingRoot+'questions/variants.js'),'window.READING_VARIANTS');
+assert.equal(reading.length,2);
+const rq=reading.flatMap(v=>v.questions);assert.equal(rq.length,40);assert.equal(new Set(rq.map(q=>q.id)).size,40);assert.equal(new Set(rq.map(q=>q.text)).size,40);
+for(const v of reading){assert.equal(v.questions.length,20);for(const q of v.questions){assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);assert.notEqual(q.answer,null);}}
+console.log('Reading: 2 variants, 40 unique questions; valid answer indices (not independent source verification).');

@@ -5,7 +5,7 @@ const base='http://127.0.0.1:8765/';
 const errors=[];
 try{
  for(const width of [1440,390]){
-  for(const [subject,count,total] of [['russian',5,18],['math',4,15],['world',3,20]]){
+  for(const [subject,count,total] of [['russian',5,18],['math',4,15],['world',3,20],['reading',2,20]]){
    for(let v=0;v<count;v++){
     const ctx=await browser.newContext({viewport:{width,height:900}});
     await ctx.addInitScript(()=>{window.__goals=[];window.ym=(id,method,name,params,cb)=>{if(method==='reachGoal'){window.__goals.push({name,params});if(cb)cb()}};});
@@ -16,9 +16,9 @@ try{
     page.on('pageerror',e=>errors.push(prefix+' JS '+e.message));
     try{
      await page.goto(base+'index.html');
-     await page.locator('#subjects button').filter({hasText:subject==='math'?'Математика':subject==='world'?'Окружающий мир':'Русский язык'}).click();
+     await page.locator('#subjects button').filter({hasText:subject==='reading'?'Лидер чтения':subject==='math'?'Математика':subject==='world'?'Окружающий мир':'Русский язык'}).click();
      await page.locator('.trainer-button').click();
-     await page.waitForURL('**/trainers/2/'+subject+'/4/index.html');
+     await page.waitForURL('**/trainers/2/'+subject+'/'+(subject==='reading'?'1':'4')+'/index.html');
      const special=subject==='world'&&v===2;
      if(special){await page.locator('.tk-menu-card').nth(2).locator('button').click();await page.getByRole('button',{name:/Начать всю работу/}).click();}
      else await page.locator(subject==='math'?'[data-start="'+v+'"]':'[data-tk-start="'+v+'"]').click();

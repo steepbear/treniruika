@@ -1,0 +1,1 @@
+.template-option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #b9ded8;border-radius:10px;background:white;color:#163d40}.template-option[aria-pressed=true]{background:#e0f3ef;border-color:#087e83}
